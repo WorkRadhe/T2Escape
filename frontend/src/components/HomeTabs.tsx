@@ -81,7 +81,7 @@ type Props = {
   defaultTab?: TabId;
   tours: any[];
   siteName?: string;
-  tabIcons?: Record<TabId, string>;
+  tabIcons?: Partial<Record<TabId, string>>;
   trendingSearches?: string[];
   testimonials?: { id: string; name: string; text: string; avatar_url?: string | null; rating: number; slider_images?: string[] | null; tour?: boolean; hotel?: boolean; ticket?: boolean; car?: boolean }[];
   lowestFlights?: any[];
