@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <rect width="400" height="260" fill="#fecdd3"/>
+  <rect x="140" y="90" width="120" height="80" rx="4" fill="#e11d48"/>
+  <text x="200" y="135" text-anchor="middle" fill="white" font-family="sans-serif" font-size="14" font-weight="bold">Hotel 4</text>
+</svg>

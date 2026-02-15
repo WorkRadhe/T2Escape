@@ -1,0 +1,22 @@
+[
+  { "code": "NDLS", "name": "New Delhi" },
+  { "code": "MUMBAI", "name": "Mumbai Central" },
+  { "code": "MMCT", "name": "Mumbai Central" },
+  { "code": "CSTM", "name": "Mumbai CST" },
+  { "code": "BLR", "name": "Bengaluru City" },
+  { "code": "SBC", "name": "Bengaluru Cantonment" },
+  { "code": "CHE", "name": "Chennai Egmore" },
+  { "code": "MAS", "name": "Chennai Central" },
+  { "code": "HYB", "name": "Hyderabad Deccan" },
+  { "code": "SC", "name": "Secunderabad" },
+  { "code": "KOAA", "name": "Kolkata" },
+  { "code": "HWH", "name": "Howrah" },
+  { "code": "PNBE", "name": "Patna Junction" },
+  { "code": "LKO", "name": "Lucknow" },
+  { "code": "JP", "name": "Jaipur" },
+  { "code": "ADI", "name": "Ahmedabad" },
+  { "code": "CDG", "name": "Chandigarh" },
+  { "code": "DLI", "name": "Delhi" },
+  { "code": "JAT", "name": "Jammu Tawi" },
+  { "code": "UHP", "name": "Udhampur" }
+]

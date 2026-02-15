@@ -1,0 +1,17 @@
+[
+  { "code": "DEL", "name": "Indira Gandhi International, New Delhi" },
+  { "code": "BOM", "name": "Chhatrapati Shivaji Maharaj, Mumbai" },
+  { "code": "BLR", "name": "Kempegowda International, Bengaluru" },
+  { "code": "MAA", "name": "Chennai International" },
+  { "code": "HYD", "name": "Rajiv Gandhi International, Hyderabad" },
+  { "code": "CCU", "name": "Netaji Subhas Chandra Bose, Kolkata" },
+  { "code": "COK", "name": "Cochin International" },
+  { "code": "AMD", "name": "Sardar Vallabhbhai Patel, Ahmedabad" },
+  { "code": "PNQ", "name": "Pune Airport" },
+  { "code": "GOI", "name": "Goa International" },
+  { "code": "IXC", "name": "Chandigarh International" },
+  { "code": "ATQ", "name": "Sri Guru Ram Dass Jee, Amritsar" },
+  { "code": "JAI", "name": "Jaipur International" },
+  { "code": "LKO", "name": "Chaudhary Charan Singh, Lucknow" },
+  { "code": "GAU", "name": "Lokpriya Gopinath Bordoloi, Guwahati" }
+]

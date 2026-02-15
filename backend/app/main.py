@@ -1,0 +1,50 @@
+"""Ticket2Escape FastAPI Backend."""
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from app.config import get_settings
+from app.routers import tours, destinations, config, query_forms, visitors, admin, users, search_logs, tab_visits, hotels, ticket_searches, car_searches, car_rentals, lowest_flights, auth, testimonials
+
+settings = get_settings()
+
+app = FastAPI(
+    title="Ticket2Escape API",
+    description="Travel website backend API",
+    version="1.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[settings.frontend_url, "http://localhost:3000", "http://localhost:3001"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/")
+async def root():
+    return {"message": "Ticket2Escape API", "status": "ok"}
+
+
+@app.get("/health")
+async def health():
+    return {"status": "healthy"}
+
+
+# Include routers
+app.include_router(tours.router, prefix="/api/tours", tags=["tours"])
+app.include_router(destinations.router, prefix="/api/destinations", tags=["destinations"])
+app.include_router(config.router, prefix="/api/config", tags=["config"])
+app.include_router(query_forms.router, prefix="/api/query-forms", tags=["query-forms"])
+app.include_router(visitors.router, prefix="/api/visitors", tags=["visitors"])
+app.include_router(admin.router, prefix="/api/admin", tags=["admin"])
+app.include_router(users.router, prefix="/api/users", tags=["users"])
+app.include_router(search_logs.router, prefix="/api/search-logs", tags=["search-logs"])
+app.include_router(tab_visits.router, prefix="/api/tab-visits", tags=["tab-visits"])
+app.include_router(hotels.router, prefix="/api/hotels", tags=["hotels"])
+app.include_router(ticket_searches.router, prefix="/api/ticket-searches", tags=["ticket-searches"])
+app.include_router(car_searches.router, prefix="/api/car-searches", tags=["car-searches"])
+app.include_router(car_rentals.router, prefix="/api/car-rentals", tags=["car-rentals"])
+app.include_router(lowest_flights.router, prefix="/api/lowest-flights", tags=["lowest-flights"])
+app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
+app.include_router(testimonials.router, prefix="/api/testimonials", tags=["testimonials"])
