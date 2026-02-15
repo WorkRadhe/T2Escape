@@ -1,10 +1,26 @@
 """Ticket2Escape FastAPI Backend."""
+from urllib.parse import urlparse
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.routers import tours, destinations, config, query_forms, visitors, admin, users, search_logs, tab_visits, hotels, ticket_searches, car_searches, car_rentals, lowest_flights, auth, testimonials
 
 settings = get_settings()
+
+# Build CORS origins: frontend URL + www/non-www variant for production
+_cors_origins = [settings.frontend_url, "http://localhost:3000", "http://localhost:3001"]
+if settings.frontend_url.startswith("https://"):
+    parsed = urlparse(settings.frontend_url)
+    domain = parsed.netloc
+    if domain.startswith("www."):
+        root_url = f"https://{domain[4:]}"
+        if root_url not in _cors_origins:
+            _cors_origins.append(root_url)
+    else:
+        www_url = f"https://www.{domain}"
+        if www_url not in _cors_origins:
+            _cors_origins.append(www_url)
 
 app = FastAPI(
     title="Ticket2Escape API",
@@ -14,7 +30,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_url, "http://localhost:3000", "http://localhost:3001"],
+    allow_origins=_cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
