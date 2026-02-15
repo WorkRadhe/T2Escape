@@ -30,7 +30,7 @@ function formatMoney(n: number): string {
 
 export default function PriceTable({ rows, feeColumns, className = '' }: Props) {
   const fromRows = rows.length > 0
-    ? [...new Set(rows.flatMap((r) => r.fee_breakdown.map((f) => f.name)))]
+    ? Array.from(new Set(rows.flatMap((r) => r.fee_breakdown.map((f) => f.name))))
     : [];
   const columns = feeColumns && feeColumns.length > 0 ? feeColumns : fromRows;
   return (

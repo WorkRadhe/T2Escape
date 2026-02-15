@@ -2,38 +2,58 @@ import HeroSlider from '@/components/HeroSlider';
 import HomeTabs from '@/components/HomeTabs';
 
 async function getTours() {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-  const res = await fetch(`${apiUrl}/api/tours?limit=20`, { next: { revalidate: 60 } });
-  if (!res.ok) return { data: [] };
-  return res.json();
+  try {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+    const res = await fetch(`${apiUrl}/api/tours?limit=20`, { next: { revalidate: 60 } });
+    if (!res.ok) return { data: [] };
+    return res.json();
+  } catch {
+    return { data: [] };
+  }
 }
 
 async function getConfig() {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-  const res = await fetch(`${apiUrl}/api/config/public`, { next: { revalidate: 300 } });
-  if (!res.ok) return {};
-  return res.json();
+  try {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+    const res = await fetch(`${apiUrl}/api/config/public`, { next: { revalidate: 300 } });
+    if (!res.ok) return {};
+    return res.json();
+  } catch {
+    return {};
+  }
 }
 
 async function getTestimonials() {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-  const res = await fetch(`${apiUrl}/api/testimonials/top?limit=20`, { next: { revalidate: 60 } });
-  if (!res.ok) return { data: [] };
-  return res.json();
+  try {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+    const res = await fetch(`${apiUrl}/api/testimonials/top?limit=20`, { next: { revalidate: 60 } });
+    if (!res.ok) return { data: [] };
+    return res.json();
+  } catch {
+    return { data: [] };
+  }
 }
 
 async function getLowestFlights() {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-  const res = await fetch(`${apiUrl}/api/lowest-flights?featured=true&limit=10`, { next: { revalidate: 60 } });
-  if (!res.ok) return { data: [] };
-  return res.json();
+  try {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+    const res = await fetch(`${apiUrl}/api/lowest-flights?featured=true&limit=10`, { next: { revalidate: 60 } });
+    if (!res.ok) return { data: [] };
+    return res.json();
+  } catch {
+    return { data: [] };
+  }
 }
 
 async function getCarRentals() {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-  const res = await fetch(`${apiUrl}/api/car-rentals?featured=true&limit=10`, { next: { revalidate: 60 } });
-  if (!res.ok) return { data: [] };
-  return res.json();
+  try {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+    const res = await fetch(`${apiUrl}/api/car-rentals?featured=true&limit=10`, { next: { revalidate: 60 } });
+    if (!res.ok) return { data: [] };
+    return res.json();
+  } catch {
+    return { data: [] };
+  }
 }
 
 export default async function HomePage() {
