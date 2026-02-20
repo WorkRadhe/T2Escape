@@ -55,23 +55,25 @@ export default function TourMapSection({ locations, locationLabel }: TourMapSect
 
   if (apiKey && apiKey !== 'YOUR_GOOGLE_MAPS_API_KEY') {
     // --- Google Maps Embed API (with API key) ---
-    // Directions mode: shows red pins at origin, destination, and every waypoint
+    // Use lat,lng for all points so pins render reliably at each stop
     if (uniqueLocations.length === 1) {
       // Single location: use place mode
       embedUrl = `https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${uniqueLocations[0].lat},${uniqueLocations[0].lng}&zoom=10`;
     } else {
-      // Multiple locations: use directions mode with waypoints
-      const origin = encodeURIComponent(uniqueLocations[0].label);
-      const destination = encodeURIComponent(uniqueLocations[uniqueLocations.length - 1].label);
-      const waypoints = uniqueLocations.length > 2
-        ? uniqueLocations
-            .slice(1, -1)
-            .map((l) => encodeURIComponent(l.label))
-            .join('|')
-        : '';
+      // Multiple locations: use directions mode with waypoints as coordinates
+      // Using lat,lng ensures pins display at origin, destination, and each waypoint
+      const origin = `${uniqueLocations[0].lat},${uniqueLocations[0].lng}`;
+      const destination = `${uniqueLocations[uniqueLocations.length - 1].lat},${uniqueLocations[uniqueLocations.length - 1].lng}`;
+      const waypoints =
+        uniqueLocations.length > 2
+          ? uniqueLocations
+              .slice(1, -1)
+              .map((l) => `${l.lat},${l.lng}`)
+              .join('|')
+          : '';
 
       embedUrl = `https://www.google.com/maps/embed/v1/directions?key=${apiKey}&origin=${origin}&destination=${destination}${
-        waypoints ? `&waypoints=${waypoints}` : ''
+        waypoints ? `&waypoints=${encodeURIComponent(waypoints)}` : ''
       }&mode=driving`;
     }
   } else {
@@ -129,23 +131,25 @@ export default function TourMapSection({ locations, locationLabel }: TourMapSect
             rel="noopener noreferrer"
             className="flex items-center gap-2 bg-white border border-gray-200 hover:border-primary-400 hover:bg-primary-50 rounded-lg px-3 py-2 shrink-0 transition shadow-sm"
           >
-            {/* Red pin with day number */}
+            {/* Red pin with day number on top */}
             <div className="relative flex flex-col items-center shrink-0">
-              <span className="text-[9px] font-bold text-white bg-red-500 rounded px-1 leading-tight mb-0.5">
-                Day {loc.day}
-              </span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="w-5 h-5 text-red-500"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z"
-                  clipRule="evenodd"
-                />
-              </svg>
+              <div className="relative">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="w-6 h-6 text-red-500"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+                <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 min-w-[18px] h-[18px] flex items-center justify-center text-[10px] font-bold text-white bg-red-600 rounded-full border-2 border-white shadow-sm">
+                  {loc.day}
+                </span>
+              </div>
             </div>
             <span className="font-medium text-sm text-gray-800 whitespace-nowrap">{loc.label}</span>
           </a>

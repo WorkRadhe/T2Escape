@@ -270,6 +270,72 @@ def _get_review_stats(supabase, tour_id: str) -> dict:
     return {"review_avg": 0, "review_count": 0}
 
 
+@router.get("/{tour_slug}/cost-estimate")
+async def get_tour_cost_estimate(
+    tour_slug: str,
+    pax: int = Query(..., ge=1, description="Number of travelers"),
+    category: str = Query("Standard", description="Room category"),
+    nights: int = Query(..., ge=1, description="Number of nights"),
+    rooms: int = Query(1, ge=1, description="Number of rooms"),
+    extra_beds: int = Query(0, ge=0, description="Extra beds"),
+    children_no_bed: int = Query(0, ge=0, description="Children without bed"),
+    include_transport: bool = Query(True, description="Include transport cost"),
+):
+    """Calculate trip cost estimate for a tour. Uses tour base price when rate cards are not available."""
+    supabase = get_supabase()
+    result = (
+        supabase.table("tours")
+        .select("id, name, slug, nights, price, destination_id")
+        .eq("slug", tour_slug)
+        .eq("is_active", True)
+        .single()
+        .execute()
+    )
+    if not result.data:
+        raise HTTPException(status_code=404, detail="Tour not found")
+
+    tour = result.data
+    tour_nights = tour.get("nights") or nights
+    base_price = float(tour.get("price") or 0)
+
+    # Use tour base price as per-person rate for the package (rate cards can be added later)
+    rate_per_pax = base_price if base_price else 5000
+    accommodation_cost = rate_per_pax * pax
+    transport_cost = 100 * pax if include_transport else 0
+    total_cost = accommodation_cost + transport_cost
+    per_person = total_cost / pax if pax > 0 else 0
+
+    def fmt(x: float) -> str:
+        return f"₹{int(x):,}"
+
+    return {
+        "tour": {
+            "id": tour["id"],
+            "name": tour["name"],
+            "nights": tour_nights,
+            "days": tour_nights + 1,
+        },
+        "configuration": {
+            "pax": pax,
+            "category": category,
+            "rooms": rooms,
+            "extra_beds": extra_beds,
+            "children_no_bed": children_no_bed,
+            "include_transport": include_transport,
+        },
+        "base_cost": int(accommodation_cost),
+        "transport_cost": int(transport_cost),
+        "total_cost": int(total_cost),
+        "per_person_cost": int(per_person),
+        "breakdown": {
+            "accommodation": fmt(accommodation_cost),
+            "transport": fmt(transport_cost) if include_transport else None,
+            "total": fmt(total_cost),
+            "per_person": fmt(per_person),
+        },
+    }
+
+
 @router.get("/{tour_slug}")
 async def get_tour(tour_slug: str):
     """Get tour by slug with images and review stats."""

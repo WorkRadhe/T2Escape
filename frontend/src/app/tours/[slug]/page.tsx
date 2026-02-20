@@ -100,6 +100,18 @@ export default async function TourDetailPage({ params }: { params: { slug: strin
             itinerary={tour.itinerary}
             inclusions={tour.inclusions}
             exclusions={tour.exclusions}
+            tour={
+              tour.destination_id
+                ? {
+                    id: tour.id,
+                    name: tour.name,
+                    slug: tour.slug,
+                    nights: tour.nights,
+                    destination_id: tour.destination_id,
+                    price: tour.price,
+                  }
+                : null
+            }
           />
 
           {/* Map Section */}

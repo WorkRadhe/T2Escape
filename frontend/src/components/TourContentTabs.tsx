@@ -3,11 +3,21 @@
 import { useState } from 'react';
 import TourItinerary from './TourItinerary';
 import TourInclusionsExclusions from './TourInclusionsExclusions';
+import TripCostEstimator from './TripCostEstimator';
 
 interface ItineraryDay {
   day: number;
   title: string;
   description: string;
+}
+
+interface TourForEstimator {
+  id: string;
+  name: string;
+  slug: string;
+  nights: number;
+  destination_id: string;
+  price?: number;
 }
 
 interface TourContentTabsProps {
@@ -17,9 +27,10 @@ interface TourContentTabsProps {
   itinerary?: ItineraryDay[] | null;
   inclusions?: string[] | null;
   exclusions?: string[] | null;
+  tour?: TourForEstimator | null;
 }
 
-type TabId = 'overview' | 'highlights' | 'itinerary' | 'inclusions';
+type TabId = 'overview' | 'highlights' | 'itinerary' | 'inclusions' | 'cost-estimator';
 
 export default function TourContentTabs({
   overview,
@@ -28,6 +39,7 @@ export default function TourContentTabs({
   itinerary,
   inclusions,
   exclusions,
+  tour,
 }: TourContentTabsProps) {
   const overviewText = overview || description;
 
@@ -39,6 +51,7 @@ export default function TourContentTabs({
   if ((inclusions && inclusions.length > 0) || (exclusions && exclusions.length > 0)) {
     tabs.push({ id: 'inclusions', label: 'Included / Excluded' });
   }
+  if (tour?.destination_id) tabs.push({ id: 'cost-estimator', label: 'Cost Estimator' });
 
   const [activeTab, setActiveTab] = useState<TabId>(tabs[0]?.id || 'overview');
 
@@ -94,6 +107,23 @@ export default function TourContentTabs({
           <TourInclusionsExclusions
             inclusions={inclusions || []}
             exclusions={exclusions || []}
+          />
+        )}
+
+        {activeTab === 'cost-estimator' && tour?.destination_id && (
+          <TripCostEstimator
+            tour={{
+              id: tour.id,
+              name: tour.name,
+              slug: tour.slug,
+              nights: tour.nights,
+              destination_id: tour.destination_id,
+              price: tour.price,
+            }}
+            destinationId={tour.destination_id}
+            nights={tour.nights}
+            prefilledConfig={{ nights: tour.nights }}
+            showExportButtons={true}
           />
         )}
       </div>

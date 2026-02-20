@@ -2,8 +2,9 @@
 
 import { usePathname } from 'next/navigation';
 import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import SocialAuthSidebar from '@/components/SocialAuthSidebar';
+import AuthErrorHandler from '@/components/AuthErrorHandler';
+import ContactCTA from '@/components/ContactCTA';
 
 export default function PublicShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -16,10 +17,11 @@ export default function PublicShell({ children }: { children: React.ReactNode })
 
   return (
     <>
+      <AuthErrorHandler />
       <Header />
       <SocialAuthSidebar />
       <main className="min-h-screen">{children}</main>
-      <Footer />
+      <ContactCTA />
     </>
   );
 }

@@ -4,13 +4,14 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { supabase } from '@/lib/supabaseClient';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
+import { getRedirectTo } from '@/lib/auth';
 
-type OAuthProvider = 'google' | 'facebook' | 'linkedin';
+type OAuthProvider = 'google' | 'facebook' | 'linkedin_oidc';
 
 const providers: { id: OAuthProvider; label: string; iconSrc: string }[] = [
   { id: 'facebook', label: 'Continue with Facebook', iconSrc: SOCIAL_ICONS.facebook },
   { id: 'google', label: 'Continue with Google', iconSrc: SOCIAL_ICONS.google },
-  { id: 'linkedin', label: 'Continue with LinkedIn', iconSrc: SOCIAL_ICONS.linkedin },
+  { id: 'linkedin_oidc', label: 'Continue with LinkedIn', iconSrc: SOCIAL_ICONS.linkedin },
 ];
 
 export default function HomeSocialLoginIcons() {
@@ -25,7 +26,7 @@ export default function HomeSocialLoginIcons() {
       const { error: signInError } = await supabase.auth.signInWithOAuth({
         provider,
         options: {
-          redirectTo: typeof window !== 'undefined' ? `${window.location.origin}/` : undefined,
+          redirectTo: getRedirectTo('/'),
         },
       });
 

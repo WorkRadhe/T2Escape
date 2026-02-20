@@ -6,8 +6,9 @@ import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabaseClient';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
+import { getRedirectTo } from '@/lib/auth';
 
-type OAuthProvider = 'google' | 'facebook' | 'linkedin';
+type OAuthProvider = 'google' | 'facebook' | 'linkedin_oidc';
 
 export default function LoginPageClient() {
   const searchParams = useSearchParams();
@@ -59,7 +60,7 @@ export default function LoginPageClient() {
       const { error: signInError } = await supabase.auth.signInWithOAuth({
         provider,
         options: {
-          redirectTo: typeof window !== 'undefined' ? `${window.location.origin}${redirectTo}` : undefined,
+          redirectTo: getRedirectTo(redirectTo),
         },
       });
       if (signInError) {
@@ -74,6 +75,7 @@ export default function LoginPageClient() {
   }
 
   const reason = searchParams.get('reason');
+  const errorParam = searchParams.get('error');
 
   const inputCls =
     'w-full rounded-lg border border-gray-200 bg-gray-50/60 px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 focus:bg-white transition';
@@ -103,6 +105,11 @@ export default function LoginPageClient() {
             {reason === 'no_profile' && (
               <div className="mb-4 rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-800">
                 No profile found. Run the set_admin_by_email.sql script in Supabase SQL Editor, then log in again.
+              </div>
+            )}
+            {errorParam && (
+              <div className="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800">
+                {decodeURIComponent(errorParam)}
               </div>
             )}
 
@@ -192,7 +199,7 @@ export default function LoginPageClient() {
               </button>
               <button
                 type="button"
-                onClick={() => handleSocialLogin('linkedin')}
+                onClick={() => handleSocialLogin('linkedin_oidc')}
                 disabled={loadingProvider !== null}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full overflow-hidden bg-white shadow-md hover:scale-105 disabled:opacity-60 transition"
                 aria-label="Continue with LinkedIn"

@@ -6,8 +6,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { supabase } from '@/lib/supabaseClient';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
+import { getRedirectTo } from '@/lib/auth';
 
-type OAuthProvider = 'google' | 'facebook' | 'linkedin';
+type OAuthProvider = 'google' | 'facebook' | 'linkedin_oidc';
 
 interface LoginModalProps {
   open: boolean;
@@ -77,10 +78,9 @@ export default function LoginModal({ open, onClose, redirectTo = '/' }: LoginMod
     try {
       setError(null);
       setLoadingProvider(provider);
-      const origin = typeof window !== 'undefined' ? window.location.origin : '';
       const { error: signInError } = await supabase.auth.signInWithOAuth({
         provider,
-        options: { redirectTo: `${origin}${redirectTo}` },
+        options: { redirectTo: getRedirectTo(redirectTo) },
       });
       if (signInError) {
         setError(signInError.message);
@@ -204,7 +204,7 @@ export default function LoginModal({ open, onClose, redirectTo = '/' }: LoginMod
             </button>
             <button
               type="button"
-              onClick={() => handleSocialLogin('linkedin')}
+              onClick={() => handleSocialLogin('linkedin_oidc')}
               disabled={loadingProvider !== null}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full overflow-hidden bg-white shadow-md hover:scale-105 disabled:opacity-60 transition"
               aria-label="Continue with LinkedIn"

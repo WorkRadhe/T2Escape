@@ -6,8 +6,9 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabaseClient';
 import { SOCIAL_ICONS } from '@/lib/socialIcons';
+import { getRedirectTo } from '@/lib/auth';
 
-type OAuthProvider = 'google' | 'facebook' | 'linkedin';
+type OAuthProvider = 'google' | 'facebook' | 'linkedin_oidc';
 
 export default function SignUpPageClient() {
   const searchParams = useSearchParams();
@@ -54,7 +55,7 @@ export default function SignUpPageClient() {
             ...(fullName ? { full_name: fullName } : {}),
             user_type: userType,
           },
-          emailRedirectTo: typeof window !== 'undefined' ? `${window.location.origin}${redirectTo}` : undefined,
+          emailRedirectTo: getRedirectTo(redirectTo),
         },
       });
       if (signUpError) {
@@ -78,7 +79,7 @@ export default function SignUpPageClient() {
       const { error: signInError } = await supabase.auth.signInWithOAuth({
         provider,
         options: {
-          redirectTo: typeof window !== 'undefined' ? `${window.location.origin}${redirectTo}` : undefined,
+          redirectTo: getRedirectTo(redirectTo),
         },
       });
       if (signInError) {
@@ -268,7 +269,7 @@ export default function SignUpPageClient() {
               </button>
               <button
                 type="button"
-                onClick={() => handleSocialSignUp('linkedin')}
+                onClick={() => handleSocialSignUp('linkedin_oidc')}
                 disabled={loadingProvider !== null}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full overflow-hidden bg-white shadow-md hover:scale-105 disabled:opacity-60 transition"
                 aria-label="Continue with LinkedIn"

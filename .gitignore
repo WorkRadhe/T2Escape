@@ -15,3 +15,4 @@ frontend/.next/
 # IDE
 .idea/
 .vscode/
+*.md

@@ -5,6 +5,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.routers import tours, destinations, config, query_forms, visitors, admin, users, search_logs, tab_visits, hotels, ticket_searches, car_searches, car_rentals, lowest_flights, auth, testimonials
+# TODO: Fix trip_exports and public_share routers - have incomplete db dependency implementation
+# from app.routers import trip_exports, public_share
 
 settings = get_settings()
 
@@ -64,3 +66,6 @@ app.include_router(car_rentals.router, prefix="/api/car-rentals", tags=["car-ren
 app.include_router(lowest_flights.router, prefix="/api/lowest-flights", tags=["lowest-flights"])
 app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 app.include_router(testimonials.router, prefix="/api/testimonials", tags=["testimonials"])
+# TODO: Re-enable trip_exports and public_share after fixing incomplete db dependency
+# app.include_router(trip_exports.router)  # Routers already have /api/users/me/trip-exports prefix
+# app.include_router(public_share.router)  # Routers already have /api prefix
